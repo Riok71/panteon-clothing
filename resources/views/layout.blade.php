@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panteon Clothing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- barra de navegacion -->
+    <nav class="bg-[#0B192C] text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <a href="{{ url('/') }}" class="flex items-center gap-2">
+                <span class="text-2xl font-bold tracking-widest text-[#D4AF37]">PANTEON</span>
+                <span class="text-xs uppercase tracking-widest text-gray-300 mt-1">Clothing</span>
+            </a>
+
+            <div class="flex items-center gap-5 text-sm font-medium">
+                <a href="{{ url('/') }}" class="hover:text-[#D4AF37]">Catálogo</a>
+
+                @if(session('usuario_id'))
+                    <a href="{{ url('/carrito') }}" class="hover:text-[#D4AF37]">Mi Carrito</a>
+
+                    @if(session('usuario_rol') === 'admin')
+                        <a href="{{ url('/admin') }}" class="bg-[#D4AF37] text-[#0B192C] px-3 py-1 rounded font-semibold hover:bg-yellow-500">
+                            Panel Admin
+                        </a>
+                    @endif
+
+                    <span class="text-gray-300 hidden sm:inline">{{ session('usuario_nombre') }}</span>
+
+                    <form action="{{ url('/logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="text-red-300 hover:text-red-400">Salir</button>
+                    </form>
+                @else
+                    <a href="{{ url('/login') }}" class="hover:text-[#D4AF37]">Ingresar</a>
+                    <a href="{{ url('/registro') }}" class="bg-[#D4AF37] text-[#0B192C] px-3 py-1.5 rounded font-semibold hover:bg-yellow-500">
+                        Registrarse
+                    </a>
+                @endif
+            </div>
+        </div>
+    </nav>
+
+    <!-- alertas -->
+    <div class="max-w-6xl mx-auto w-full px-4 mt-4">
+        @if(session('exito'))
+            <div class="bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded mb-4">
+                {{ session('exito') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded mb-4">
+                {{ session('error') }}
+            </div>
+        @endif
+    </div>
+
+    <!-- contenido principal -->
+    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+        @yield('contenido')
+    </main>
+
+    <!-- pie de pagina -->
+    <footer class="bg-[#0B192C] text-gray-400 text-center py-4 text-sm mt-10">
+        Panteon Clothing &copy; {{ date('Y') }} - Tienda de ropa en línea
+    </footer>
+
+</body>
+</html>
