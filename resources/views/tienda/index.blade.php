@@ -30,12 +30,12 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($productos as $prod)
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-                {{-- Imagen con zoom y vista previa completa al pasar el cursor --}}
+                {{-- Imagen con zoom al pasar el cursor y vista completa al hacer clic --}}
                 <div class="overflow-hidden h-60 bg-gray-100">
                     <img src="{{ $prod->imagen ?: 'https://via.placeholder.com/400x300?text=Panteon' }}"
                          alt="{{ $prod->nombre }}"
-                         onmouseenter="mostrarVistaPrevia(this)"
-                         onmouseleave="ocultarVistaPrevia()"
+                         onclick="abrirVistaPrevia(this)"
+                         title="Haz clic para ver la prenda completa"
                          class="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 ease-in-out hover:scale-110">
                 </div>
 
@@ -80,11 +80,15 @@
         @endforelse
     </div>
 
-    {{-- Vista previa flotante de la prenda completa --}}
-    <div id="vista-previa" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 pointer-events-none">
-        <div class="bg-white p-3 rounded-xl shadow-2xl border border-gray-200 max-w-lg w-[90%] text-center">
+    {{-- Modal de vista previa completa --}}
+    <div id="vista-previa" onclick="cerrarVistaPrevia()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+        <div onclick="event.stopPropagation()" class="relative bg-white p-4 rounded-xl shadow-2xl border border-gray-200 max-w-lg w-full text-center">
+            <button type="button" onclick="cerrarVistaPrevia()"
+                    class="absolute top-2 right-3 text-gray-400 hover:text-[#0B192C] text-2xl font-bold leading-none">
+                &times;
+            </button>
             <img id="vista-previa-img" src="" alt="" class="max-h-[75vh] w-full object-contain rounded-lg mx-auto">
-            <p id="vista-previa-titulo" class="text-sm font-bold text-[#0B192C] mt-2"></p>
+            <p id="vista-previa-titulo" class="text-sm font-bold text-[#0B192C] mt-3"></p>
         </div>
     </div>
 
@@ -93,18 +97,23 @@
         const vistaPreviaImg = document.getElementById('vista-previa-img');
         const vistaPreviaTitulo = document.getElementById('vista-previa-titulo');
 
-        // Muestra la imagen completa en grande al pasar el cursor
-        function mostrarVistaPrevia(img) {
+        // Abre la imagen completa al hacer clic
+        function abrirVistaPrevia(img) {
             vistaPreviaImg.src = img.src;
             vistaPreviaTitulo.textContent = img.alt;
             vistaPrevia.classList.remove('hidden');
             vistaPrevia.classList.add('flex');
         }
 
-        // Oculta la vista previa al retirar el cursor
-        function ocultarVistaPrevia() {
+        // Cierra el modal
+        function cerrarVistaPrevia() {
             vistaPrevia.classList.add('hidden');
             vistaPrevia.classList.remove('flex');
         }
+
+        // Permite cerrar también con la tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarVistaPrevia();
+        });
     </script>
 @endsection
