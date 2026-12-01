@@ -87,7 +87,16 @@
                             <p class="font-bold text-[#0B192C]">{{ $prod->nombre }}</p>
                             <p class="text-xs text-gray-500">{{ $prod->categoria->nombre }}</p>
                         </td>
-                        <td class="p-4 font-semibold">${{ number_format($prod->precio, 0, ',', '.') }}</td>
+                        <td class="p-4">
+                            <form action="{{ url('/admin/productos/' . $prod->id_producto . '/precio') }}" method="POST" class="flex items-center gap-1">
+                                @csrf
+                                <span class="text-xs font-bold">$</span>
+                                <input type="number" name="precio" value="{{ (int)$prod->precio }}" min="0" class="w-24 text-xs border rounded px-2 py-1">
+                                <button type="submit" class="text-xs bg-[#0B192C] text-white px-2 py-1 rounded hover:bg-slate-700">
+                                    OK
+                                </button>
+                            </form>
+                        </td>
                         <td class="p-4">
                             <div class="flex flex-wrap gap-2">
                                 @foreach($prod->inventarios as $inv)

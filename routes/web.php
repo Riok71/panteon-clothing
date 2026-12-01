@@ -28,3 +28,4 @@ Route::post('/admin/productos', [AdminController::class, 'crearProducto']);
 Route::delete('/admin/productos/{id}', [AdminController::class, 'eliminarProducto']);
 Route::post('/admin/inventario/{id}', [AdminController::class, 'actualizarStock']);
 Route::post('/admin/pedidos/{id}', [AdminController::class, 'actualizarEstadoPedido']);
+Route::post('/admin/productos/{id}/precio', [AdminController::class, 'actualizarPrecio']);

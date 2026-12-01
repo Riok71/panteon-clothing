@@ -23,12 +23,11 @@ class AdminController extends Controller
         }
 
         $categorias = Categoria::all();
-        $productos = Producto::with(['categoria', 'inventarios'])->orderByDesc('id_producto')->get();
-        $pedidos = Pedido::with(['usuario', 'detalles.inventario.producto', 'pagos'])
+        $productos = Producto::with(['categoria', 'inventarios'])->orderByDesc('id_producto')->get();$pedidos = Pedido::with(['usuario', 'detalles.inventario.producto', 'pagos'])
             ->orderByDesc('id_pedido')
             ->get();
 
-        $totalVentas = $pedidos->where('estado', '!=', 'cancelado')->sum('total');
+        $totalVentas =$pedidos->where('estado', '!=', 'cancelado')->sum('total');
 
         return view('admin.index', compact('categorias', 'productos', 'pedidos', 'totalVentas'));
     }
@@ -78,7 +77,7 @@ class AdminController extends Controller
         return back()->with('exito', 'Producto eliminado.');
     }
 
-    public function actualizarStock(Request $request, $id)
+    public function actualizarStock(Request $request,$id)
     {
         if (!$this->esAdmin()) {
             return redirect('/login');
@@ -95,7 +94,7 @@ class AdminController extends Controller
         return back()->with('exito', 'Stock actualizado.');
     }
 
-    public function actualizarEstadoPedido(Request $request, $id)
+    public function actualizarEstadoPedido(Request $request,$id)
     {
         if (!$this->esAdmin()) {
             return redirect('/login');
@@ -110,5 +109,22 @@ class AdminController extends Controller
         ]);
 
         return back()->with('exito', 'Estado del pedido actualizado.');
+    }
+
+    public function actualizarPrecio(Request $request,$id)
+    {
+        if (!$this->esAdmin()) {
+            return redirect('/login');
+        }
+
+        $request->validate([
+            'precio' => 'required|numeric|min:0'
+        ]);
+
+        Producto::where('id_producto', $id)->update([
+            'precio' => $request->precio
+        ]);
+
+        return back()->with('exito', 'Precio actualizado.');
     }
 }
