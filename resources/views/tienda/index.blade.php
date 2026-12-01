@@ -30,11 +30,13 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($productos as $prod)
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-                {{-- Imagen con zoom suave al pasar el cursor --}}
+                {{-- Imagen con zoom y vista previa completa al pasar el cursor --}}
                 <div class="overflow-hidden h-60 bg-gray-100">
                     <img src="{{ $prod->imagen ?: 'https://via.placeholder.com/400x300?text=Panteon' }}"
                          alt="{{ $prod->nombre }}"
-                         class="w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-110">
+                         onmouseenter="mostrarVistaPrevia(this)"
+                         onmouseleave="ocultarVistaPrevia()"
+                         class="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 ease-in-out hover:scale-110">
                 </div>
 
                 <div class="p-5 flex flex-col flex-grow">
@@ -77,4 +79,32 @@
             <p class="text-gray-500 col-span-3 text-center py-10">No hay productos en esta categoría.</p>
         @endforelse
     </div>
+
+    {{-- Vista previa flotante de la prenda completa --}}
+    <div id="vista-previa" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 pointer-events-none">
+        <div class="bg-white p-3 rounded-xl shadow-2xl border border-gray-200 max-w-lg w-[90%] text-center">
+            <img id="vista-previa-img" src="" alt="" class="max-h-[75vh] w-full object-contain rounded-lg mx-auto">
+            <p id="vista-previa-titulo" class="text-sm font-bold text-[#0B192C] mt-2"></p>
+        </div>
+    </div>
+
+    <script>
+        const vistaPrevia = document.getElementById('vista-previa');
+        const vistaPreviaImg = document.getElementById('vista-previa-img');
+        const vistaPreviaTitulo = document.getElementById('vista-previa-titulo');
+
+        // Muestra la imagen completa en grande al pasar el cursor
+        function mostrarVistaPrevia(img) {
+            vistaPreviaImg.src = img.src;
+            vistaPreviaTitulo.textContent = img.alt;
+            vistaPrevia.classList.remove('hidden');
+            vistaPrevia.classList.add('flex');
+        }
+
+        // Oculta la vista previa al retirar el cursor
+        function ocultarVistaPrevia() {
+            vistaPrevia.classList.add('hidden');
+            vistaPrevia.classList.remove('flex');
+        }
+    </script>
 @endsection
