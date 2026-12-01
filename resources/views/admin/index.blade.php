@@ -84,8 +84,14 @@
                 @foreach($productos as $prod)
                     <tr>
                         <td class="p-4">
-                            <p class="font-bold text-[#0B192C]">{{ $prod->nombre }}</p>
-                            <p class="text-xs text-gray-500">{{ $prod->categoria->nombre }}</p>
+                            <form action="{{ url('/admin/productos/' . $prod->id_producto . '/nombre') }}" method="POST" class="flex items-center gap-1">
+                                @csrf
+                                <input type="text" name="nombre" value="{{ $prod->nombre }}" required class="w-48 text-xs font-bold text-[#0B192C] border rounded px-2 py-1">
+                                <button type="submit" class="text-xs bg-[#0B192C] text-white px-2 py-1 rounded hover:bg-slate-700">
+                                    OK
+                                </button>
+                            </form>
+                            <p class="text-xs text-gray-500 mt-1">{{ $prod->categoria->nombre }}</p>
                         </td>
                         <td class="p-4">
                             <form action="{{ url('/admin/productos/' . $prod->id_producto . '/precio') }}" method="POST" class="flex items-center gap-1">
