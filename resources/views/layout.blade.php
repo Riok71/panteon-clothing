@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panteon Clothing</title>
+    <link rel="icon" href="{{ asset('logo.png') }}" type="image/png">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
-    <!-- barra de navegacion fija -->
+    {{-- Barra de navegación fija --}}
     <nav class="sticky top-0 z-50 bg-[#0B192C] text-white shadow-md">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
-            <a href="{{ url('/') }}" class="flex items-center gap-2">
-                <span class="text-2xl font-bold tracking-widest text-[#D4AF37]">PANTEON</span>
-                <span class="text-xs uppercase tracking-widest text-gray-300 mt-1">Clothing</span>
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap justify-between items-center gap-4">
+            <a href="{{ url('/') }}" class="bg-white h-12 px-2 rounded-lg flex items-center justify-center overflow-hidden shadow-sm hover:opacity-95 transition">
+                <img src="{{ asset('logo.png') }}" alt="Panteon Clothing" class="h-24 w-auto max-w-none object-contain">
             </a>
 
             <div class="flex items-center gap-5 text-sm font-medium">
@@ -21,6 +21,7 @@
 
                 @if(session('usuario_id'))
                     <a href="{{ url('/carrito') }}" class="hover:text-[#D4AF37]">Mi Carrito</a>
+                    <a href="{{ url('/configuracion') }}" class="hover:text-[#D4AF37]">Configuración</a>
 
                     @if(session('usuario_rol') === 'admin')
                         <a href="{{ url('/admin') }}" class="bg-[#D4AF37] text-[#0B192C] px-3 py-1 rounded font-semibold hover:bg-yellow-500">
@@ -44,7 +45,7 @@
         </div>
     </nav>
 
-    <!-- contenido principal -->
+    {{-- Contenido principal y alertas --}}
     <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
         @if(session('exito'))
             <div class="mb-6 bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded-lg text-sm">
@@ -71,7 +72,7 @@
         @yield('contenido')
     </main>
 
-    <!-- pie de pagina -->
+    {{-- Pie de página --}}
     <footer class="bg-[#0B192C] text-gray-400 text-center py-6 text-sm mt-auto">
         <p>&copy; {{ date('Y') }} <span class="text-[#D4AF37] font-semibold">Panteon Clothing</span>. Todos los derechos reservados.</p>
     </footer>
