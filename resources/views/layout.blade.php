@@ -8,8 +8,8 @@
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
 
-    <!-- barra de navegacion -->
-    <nav class="bg-[#0B192C] text-white shadow-md">
+    <!-- barra de navegacion fija -->
+    <nav class="sticky top-0 z-50 bg-[#0B192C] text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
             <a href="{{ url('/') }}" class="flex items-center gap-2">
                 <span class="text-2xl font-bold tracking-widest text-[#D4AF37]">PANTEON</span>
@@ -32,7 +32,7 @@
 
                     <form action="{{ url('/logout') }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="text-red-300 hover:text-red-400">Salir</button>
+                        <button type="submit" class="text-red-400 hover:text-red-300 font-medium">Salir</button>
                     </form>
                 @else
                     <a href="{{ url('/login') }}" class="hover:text-[#D4AF37]">Ingresar</a>
@@ -44,29 +44,36 @@
         </div>
     </nav>
 
-    <!-- alertas -->
-    <div class="max-w-6xl mx-auto w-full px-4 mt-4">
+    <!-- contenido principal -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
         @if(session('exito'))
-            <div class="bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded mb-4">
+            <div class="mb-6 bg-green-100 border border-green-400 text-green-800 px-4 py-3 rounded-lg text-sm">
                 {{ session('exito') }}
             </div>
         @endif
 
         @if(session('error'))
-            <div class="bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded mb-4">
+            <div class="mb-6 bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded-lg text-sm">
                 {{ session('error') }}
             </div>
         @endif
-    </div>
 
-    <!-- contenido principal -->
-    <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow">
+        @if($errors->any())
+            <div class="mb-6 bg-red-100 border border-red-400 text-red-800 px-4 py-3 rounded-lg text-sm">
+                <ul class="list-disc pl-5">
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         @yield('contenido')
     </main>
 
     <!-- pie de pagina -->
-    <footer class="bg-[#0B192C] text-gray-400 text-center py-4 text-sm mt-10">
-        Panteon Clothing &copy; {{ date('Y') }} - Tienda de ropa en línea
+    <footer class="bg-[#0B192C] text-gray-400 text-center py-6 text-sm mt-auto">
+        <p>&copy; {{ date('Y') }} <span class="text-[#D4AF37] font-semibold">Panteon Clothing</span>. Todos los derechos reservados.</p>
     </footer>
 
 </body>
