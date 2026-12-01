@@ -1,7 +1,7 @@
 @extends('layout')
 
 @section('contenido')
-    <!-- encabezado -->
+    {{-- Encabezado principal --}}
     <div class="bg-[#0B192C] text-white rounded-xl p-8 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
         <div>
             <h1 class="text-3xl font-bold text-[#D4AF37] mb-2">Nueva Colección Panteon</h1>
@@ -12,7 +12,7 @@
         </a>
     </div>
 
-    <!-- filtro por categorias -->
+    {{-- Filtro por categorías --}}
     <div class="flex flex-wrap gap-2 mb-6">
         <a href="{{ url('/') }}"
            class="px-4 py-1.5 rounded-full text-sm font-medium border {{ !$categoriaActiva ? 'bg-[#0B192C] text-[#D4AF37] border-[#0B192C]' : 'bg-white text-gray-700 hover:bg-gray-100' }}">
@@ -26,13 +26,16 @@
         @endforeach
     </div>
 
-    <!-- catalogo de prendas -->
+    {{-- Catálogo de prendas --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($productos as $prod)
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col">
-                <img src="{{ $prod->imagen ?: 'https://via.placeholder.com/400x300?text=Panteon' }}"
-                     alt="{{ $prod->nombre }}"
-                     class="w-full h-60 object-cover">
+                {{-- Imagen con zoom suave al pasar el cursor --}}
+                <div class="overflow-hidden h-60 bg-gray-100">
+                    <img src="{{ $prod->imagen ?: 'https://via.placeholder.com/400x300?text=Panteon' }}"
+                         alt="{{ $prod->nombre }}"
+                         class="w-full h-full object-cover transition-transform duration-300 ease-in-out hover:scale-110">
+                </div>
 
                 <div class="p-5 flex flex-col flex-grow">
                     <span class="text-xs uppercase tracking-wider text-[#D4AF37] font-bold">
@@ -45,7 +48,7 @@
                         ${{ number_format($prod->precio, 0, ',', '.') }}
                     </p>
 
-                    <!-- formulario para elegir talla y agregar -->
+                    {{-- Formulario para elegir talla y agregar al carrito --}}
                     <form action="{{ url('/carrito/agregar') }}" method="POST" class="mt-4 space-y-3">
                         @csrf
                         <div class="flex gap-2">
